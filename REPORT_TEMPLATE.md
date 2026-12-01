@@ -13,7 +13,10 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 - GitHub repository: **https://github.com/emilytinajero/CPSC335_ShipSmart-/tree/main**
 
 ## 3. Self-check result
-Paste a screenshot of `python check_project.py` (the summary lines).
+
+**Screenshot of our `python check_program.py` summary**
+
+![Summary Screenshot](images/summary_image.png)
 
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
