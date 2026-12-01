@@ -29,7 +29,7 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 | 6 | mst_kruskal | O(E log E) | Edges are sorted once before union-find operations are performed. |
 | 7 | kmp_search | O(n + m) | Builds a failure table and scans the text without moving backwards |
 | 8 | tour_brute_force | O(n!) | Evaluates every possible ordering of the stops. |
-| 8 | tour_heuristic | | |
+| 8 | tour_heuristic | O(n^2) + O(n^3) per 2-opt pass | Nearest neighbor checks every unvisited stop at each step, then each 2-opt pass tries O(n^2) segment reversals and costs each new route in O(n), repeating until no reversal helps. |
 
 ## 5. Doubling test (Speed report tab)
 

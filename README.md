@@ -54,7 +54,7 @@ add screenshot after i deploy app on streamlit here
 | 5 | dp_select | Student B | Done, passes self-check |
 | 6 | bfs_reachable, dijkstra, mst_kruskal | Student B | Done, passes self-check |
 | 7 | kmp_search | Student A | Done, passes self-check |
-| 8 | tour_brute_force, tour_heuristic | Together | Done, passes self-check |
+| 8 | tour_brute_force, tour_heuristic | Together (brute force: Student A, heuristic: Student B) | Done, passes self-check |
 
 Current `python check_project.py` result: **8 of 8 parts pass**, rules check OK (no banned built-ins).
 
@@ -169,12 +169,12 @@ Graph format: `node -> [(neighbor, weight), ...]`, undirected.
 - Returns the most optimal route and its cost
 - Time : `O(n!)`
 
-### `tour_heurisitc(start, stops, dist)`
+### `tour_heuristic(start, stops, dist)`
 
-- Uses a nearest-neighbor startegy to build a route quickly
-- Selects the closest unvisited stop at each step
-- Produces a godo route much faster than brute force
-- Time : approximately `O(n^2)`
+- Step 1, nearest neighbor: starting at the warehouse, always go to the closest stop not visited yet. This builds a full route quickly.
+- Step 2, 2-opt: try reversing every segment of the route (the warehouse always stays first). Keep any reversal that makes the route shorter, and repeat until no reversal helps.
+- Produces a good route much faster than brute force, but not always the best one. On the app's 7 default stops it found the exact best route (94 min); in one 6-stop example it was 12 min (11.5%) longer than the exact answer.
+- Time : `O(n^2)` for nearest neighbor, then `O(n^3)` per 2-opt pass (`O(n^2)` reversals, each checked in `O(n)`). All 17 zones take under a millisecond.
 
 ### How Part 8 was tested
 
