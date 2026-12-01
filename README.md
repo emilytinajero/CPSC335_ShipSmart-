@@ -29,6 +29,20 @@ These algorithms include, but are not limited, to:
 * The Traveling Salesperson Problem (TSP)
 * Knuth-Morris-Pratt (KMP) String Matching
 
+## Deployment
+
+### Live Streamlit App
+
+Coming Soon.
+
+### Github Repository
+
+**https://github.com/emilytinajero/CPSC335_ShipSmart-**
+
+## Project Screenshot
+
+add screenshot after i deploy app on streamlit here
+
 ## Progress
 
 | Part | Function(s) | Owner | Status |
@@ -145,3 +159,27 @@ Graph format: `node -> [(neighbor, weight), ...]`, undirected.
   Every case matched.
 - The Streamlit tabs "4–5 · Greedy vs DP" and "6 · Routes & network" (all three modes: Dijkstra,
   MST and BFS failure check) run without errors.
+
+## Part 8: Route Optimization
+
+### `tour_brute_force(start, stops, dist)
+
+- tries every possible ordering of the stops using `itertools.permutations`.
+- Calculates total route cost for each possible tour
+- Returns the most optimal route and its cost
+- Time : `O(n!)`
+
+### `tour_heurisitc(start, stops, dist)
+
+- Uses a nearest-neighbor startegy to build a route quickly
+- Selects the closest unvisited stop at each step
+- Produces a godo route much faster than brute force
+- Time : approximately `O(n^2)`
+
+### How Part 8 was tested
+
+- `python check_project.py`: Part 8 passes
+- Comapred brute-force and heuristic routes on the provided warehouse map
+- Verified brute-force solution always produced the minimum route cost
+- Verified heuristic solution produced valid routes with smaller time complexity
+- Tested by both **Emily Tinajero** and **Mohammad Hassan**
