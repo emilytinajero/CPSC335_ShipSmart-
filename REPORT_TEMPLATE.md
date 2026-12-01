@@ -5,7 +5,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 ## 1. Team and project
 - Project option: **ShipSmart**
 - Student A (Parts 1, 2, 3, 7): **Emily Tinajero**
-- Student B (Parts 4, 5, 6):
+- Student B (Parts 4, 5, 6): **Mohammadhossein Mohammadhashemi Habi**
 - Why we chose this project (2-3 sentences): **We chose ShipSmart as our project because it applies algorithms to a realistic logisitcs problem that many companies face every day. This project allowed us to explore how data strcutures and optimization techniques work together to improve real-world operations.**
 
 ## 2. Links
@@ -50,12 +50,55 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 - This doubling test matches the expected O(n x capacity) complexity because the DP table grows proportionally with the number of items and the capacity. 
 
 ## 6. Greedy vs dynamic programming
-Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
+
+**Setting:** the "4–5 · Greedy vs DP" tab with its default settings: express van weight limit **48 kg** and the top **15** orders from the packing queue.
+
+| Method | Delivery value | Weight used |
+|---|---|---|
+| Greedy (`greedy_select`) | **238** | 42 of 48 kg |
+| Dynamic programming (`dp_select`) | **273** | 48 of 48 kg |
+
+DP finds **35 more** delivery value than greedy.
+
+- Both methods start with the same four orders, the ones with the best value per kg: SS-618012, SS-921057, SS-648395 and SS-570299. Together they weigh 22 kg and are worth 184, which leaves 26 kg of room.
+
+- Greedy's next pick is SS-474604 (14 kg, value 49, 3.50 per kg) instead of SS-458902 (26 kg, value 89, 3.42 per kg), because its ratio is slightly higher. That leaves only 12 kg, and every remaining order but one is too heavy for it. Greedy can only add SS-379187 (6 kg, value 5) and finishes at 238 with 6 kg of the van unused.
+
+- DP takes SS-458902 instead. It fills the remaining 26 kg exactly and is worth 89 by itself, more than the 49 + 5 = 54 that greedy got out of the same space.
+
+- Greedy's choice was worse because it picks one order at a time by ratio and never goes back. A slightly better ratio on a medium order used up the space where a large, valuable order would have fit. DP works out the best value for every capacity from 0 to 48 kg, so it compares whole combinations instead of single orders.
+
+- This is not a rare case: with the same 15 orders, greedy loses to DP at 53 of the 131 van limits the slider allows (20–150 kg).
 
 ## 7. The NP-hard part
-- Up to how many stops does brute force finish in under 5 seconds on your laptop?
-- In one example, how far was the heuristic from the exact answer?
-- In 2-3 sentences: why can't we use brute force for 50 stops?
+
+**Up to how many stops does brute force finish in under 5 seconds on your laptop?**
+
+**10 stops** (2.65 s). With 11 stops it took 32.4 s. We timed `tour_brute_force` on the ShipSmart road map, adding the most urgent stops first (the same order the app uses for its default stops):
+
+| Stops | Orders tried (n!) | Brute force time |
+|---|---|---|
+| 7 | 5,040 | 0.004 s |
+| 8 | 40,320 | 0.03 s |
+| 9 | 362,880 | 0.26 s |
+| 10 | 3,628,800 | 2.65 s |
+| 11 | 39,916,800 | 32.4 s |
+
+Each extra stop multiplies the number of orders by the new stop count, and the times follow that: about 10x from 9 to 10 stops and about 12x from 10 to 11.
+
+**In one example, how far was the heuristic from the exact answer?**
+
+With the app's 7 default stops, the heuristic found the exact best route (94 min for both). To see it miss, select these 6 stops in the Part 8 tab: Harbor Plaza, Hillcrest, Pioneer Apartments, Old Town, Eastside Market, Maple Court.
+
+- Brute force (exact): **104 min**
+- Heuristic (nearest neighbor + 2-opt): **116 min**
+- The heuristic route is **12 min (11.5%) longer** than the best route.
+
+Most of the time it is much closer: over 200 random sets of 7 stops, the heuristic found the exact best route 187 times and was 0.6% longer on average (12.8% in the worst case).
+
+**In 2-3 sentences: why can't we use brute force for 50 stops?**
+
+Brute force tries every order of the stops, and 50 stops have 50! ≈ 3.0 × 10^64 orders. At the speed we measured (about 1.4 million orders per second), that would take about 7 × 10^50 years, far longer than the age of the universe (about 1.4 × 10^10 years). Each added stop multiplies the work instead of adding to it, so a faster computer would not help, and a heuristic like nearest neighbor + 2-opt is needed: it planned a route through all 17 ShipSmart zones in under a millisecond.
 
 ## 8. Limitations
 
@@ -69,3 +112,6 @@ Using your app, describe one setting where greedy loses to DP. Give the numbers 
 
 - **Emily Tinajero: Student A Contributions**
     - For this project I built `build_index`, `merge_sort`, `lower_bound`, `MinHeap.push/pop`, and the `kmp_search` functions. I also implemented the `tour_brute_force` function in Part 8 along with the doubling test, Big-O table, and limitations sections of the report_template.md. I thourougly tested Parts 1-3, and 7 to ensure they passed all tests and did not use any built-ins that were not allowed. 
+
+- **Mohammadhossein Mohammadhashemi Habi: Student B Contributions**
+    - For this project I built `greedy_select`, `dp_select`, `bfs_reachable`, `dijkstra`, and `mst_kruskal` for Parts 4-6, and the `tour_heuristic` function in Part 8. I also wrote the greedy vs dynamic programming and NP-hard sections of the report. I tested Parts 4-6 and 8 with `check_project.py` and with extra random tests that compared each answer to a brute-force or reference result, and checked that the matching app tabs run without errors.
