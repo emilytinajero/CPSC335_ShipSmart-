@@ -9,7 +9,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 - Why we chose this project (2-3 sentences): **We chose ShipSmart as our project because it applies algorithms to a realistic logisitcs problem that many companies face every day. This project allowed us to explore how data strcutures and optimization techniques work together to improve real-world operations.**
 
 ## 2. Links
-- Live app (Streamlit Community Cloud): https://
+- Live app (Streamlit Community Cloud): **https://shipsmart-tinajero-mohammadhashemi.streamlit.app/**
 - GitHub repository: **https://github.com/emilytinajero/CPSC335_ShipSmart-/tree/main**
 
 ## 3. Self-check result
