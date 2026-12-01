@@ -14,7 +14,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 
 ## 3. Self-check result
 
-**Screenshot of our `python check_program.py` summary**
+**Screenshot of our `python check_project.py` summary**
 
 ![Summary Screenshot](images/summary_image.png)
 
