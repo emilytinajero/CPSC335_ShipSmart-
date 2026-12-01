@@ -33,7 +33,7 @@ These algorithms include, but are not limited, to:
 
 ### Live Streamlit App
 
-Coming Soon.
+**https://shipsmart-tinajero-mohammadhashemi.streamlit.app/**
 
 ### Github Repository
 
@@ -41,7 +41,7 @@ Coming Soon.
 
 ## Project Screenshot
 
-add screenshot after i deploy app on streamlit here
+![ShipSmart App Screenshot](images/ShipSmartApp_Image.png)
 
 ## Progress
 
