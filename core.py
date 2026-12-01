@@ -268,7 +268,23 @@ def greedy_select(items, capacity):
     Return (chosen_ids, total_value, total_weight), chosen_ids in the order taken.
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 4: greedy_select")
+    # merge_sort is smallest first, so sort by the NEGATIVE ratio to get the
+    # highest value per kg first. merge_sort is stable, so equal ratios keep
+    # their original order.
+    ordered = merge_sort(items, key=lambda it: -(it["value"] / it["weight"]))
+
+    chosen_ids = []
+    total_value = 0
+    total_weight = 0
+
+    # walk the ordered items and take every one that still fits
+    for it in ordered:
+        if total_weight + it["weight"] <= capacity:
+            chosen_ids.append(it["id"])
+            total_value += it["value"]
+            total_weight += it["weight"]
+
+    return (chosen_ids, total_value, total_weight)
 
 
 # =====================================================================
