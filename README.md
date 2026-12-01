@@ -182,4 +182,4 @@ Graph format: `node -> [(neighbor, weight), ...]`, undirected.
 - Comapred brute-force and heuristic routes on the provided warehouse map
 - Verified brute-force solution always produced the minimum route cost
 - Verified heuristic solution produced valid routes with smaller time complexity
-- Tested by both **Emily Tinajero** and **Mohammad Hassan**
+- Tested by both **Emily Tinajero** and **Mohammadhossein Mohammadhashemi**

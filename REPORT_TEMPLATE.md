@@ -5,7 +5,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 ## 1. Team and project
 - Project option: **ShipSmart**
 - Student A (Parts 1, 2, 3, 7): **Emily Tinajero**
-- Student B (Parts 4, 5, 6): **Mohammadhossein Mohammadhashemi Habi**
+- Student B (Parts 4, 5, 6): **Mohammadhossein Mohammadhashemi**
 - Why we chose this project (2-3 sentences): **We chose ShipSmart as our project because it applies algorithms to a realistic logisitcs problem that many companies face every day. This project allowed us to explore how data strcutures and optimization techniques work together to improve real-world operations.**
 
 ## 2. Links
@@ -113,5 +113,5 @@ Brute force tries every order of the stops, and 50 stops have 50! ≈ 3.0 × 10^
 - **Emily Tinajero: Student A Contributions**
     - For this project I built `build_index`, `merge_sort`, `lower_bound`, `MinHeap.push/pop`, and the `kmp_search` functions. I also implemented the `tour_brute_force` function in Part 8 along with the doubling test, Big-O table, and limitations sections of the report_template.md. I thourougly tested Parts 1-3, and 7 to ensure they passed all tests and did not use any built-ins that were not allowed. 
 
-- **Mohammadhossein Mohammadhashemi Habi: Student B Contributions**
+- **Mohammadhossein Mohammadhashemi: Student B Contributions**
     - For this project I built `greedy_select`, `dp_select`, `bfs_reachable`, `dijkstra`, and `mst_kruskal` for Parts 4-6, and the `tour_heuristic` function in Part 8. I also wrote the greedy vs dynamic programming and NP-hard sections of the report. I tested Parts 4-6 and 8 with `check_project.py` and with extra random tests that compared each answer to a brute-force or reference result, and checked that the matching app tabs run without errors.
