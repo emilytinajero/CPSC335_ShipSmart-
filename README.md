@@ -1,6 +1,8 @@
 # ShipSmart
 
-Same-day delivery planner for a local fulfillment center
+Algorithm-powered same-day delivery planner for a local fulfillment center.
+
+ShipSmart helps a warehouse plan deliveries by using algoirthms and data strcuturs to search records, prioritize shipments, optimize loading decisions, generate delivery routes, scan delivery notes for important details, and analyze road networks for the most optimal routes. 
 
 CPSC 335 Algorithm Engineering - Final Project (pairs). All data is simulated for learning.
 
@@ -11,26 +13,24 @@ streamlit run app.py          # the app opens in your browser
 python check_project.py       # which parts of core.py pass
 python main.py --demo         # every part, printed in the terminal
 ```
-On Mac use `pip3` / `python3`. If `streamlit` is "not found", use `python -m streamlit run app.py`.
+## Project Overview
 
-## What you write
-Only **core.py** (the 8 algorithm parts). Every tab of the app shows "Not implemented yet"
-until the function it needs works.
+This project demonstrates our learned skills of the application of algorithms covered over the course of our semester in CPSC 335.
 
-| File | What it is | Edit it? |
-|---|---|---|
-| core.py | The algorithm engine, Parts 1-8 | **Yes, this is your work** |
-| app.py | Streamlit app, one tab per part | Optional (improve the look) |
-| theme.py | This project's words, priority rule and data mapping | No |
-| glue.py | Small helpers that connect the data to core.py | No |
-| main.py | Terminal demo | No |
-| check_project.py, tests/ | Self-check and public tests | No |
-| data/ | Simulated data | No |
-| REPORT_TEMPLATE.md | Your report outline | Fill in, export as PDF |
+These algorithms include, but are not limited, to:
 
-## Suggested split
-- Student A: Parts 1, 2, 3, 7  (data and text)
-- Student B: Parts 4, 5, 6     (decisions and routes)
-- Together: Part 8, the report, deployment and the presentation
+* Hash Tables
+* Binary Search
+* Prirority Queues
+* Merge Sort
+* Greedy Algorithms
+* Dynamic Programming
+* Graph Algorithms
+* The Traveling Salesperson Problem (TSP)
+* Knuth-Morris-Pratt (KMP) String Matching
 
-Write Part 2 (merge_sort) and Part 3 (MinHeap) early: other parts use them.
+## Features
+
+### Part 1 - Record Lookup
+ - Fast shipment lookup using hash-table indexing
+ - Duplicate record detection
