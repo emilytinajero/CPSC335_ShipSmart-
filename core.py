@@ -415,6 +415,20 @@ def tour_brute_force(start, stops, dist):
     if len(stops) == 0:
         return ([start], 0)
 
+    best_order = None
+    best_cost = float("inf")
+
+    for p in permutations(stops):
+
+        order = [start] + list(p)
+        cost = tour_cost(order, dist)
+
+        if cost < best_cost:
+            best_cost = cost
+            best_order = order
+
+    return (best_order, best_cost)
+
     
 
 
