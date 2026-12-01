@@ -54,9 +54,9 @@ add screenshot after i deploy app on streamlit here
 | 5 | dp_select | Student B | Done, passes self-check |
 | 6 | bfs_reachable, dijkstra, mst_kruskal | Student B | Done, passes self-check |
 | 7 | kmp_search | Student A | Done, passes self-check |
-| 8 | tour_brute_force, tour_heuristic | Together | tour_brute_force done; tour_heuristic still to do |
+| 8 | tour_brute_force, tour_heuristic | Together | Done, passes self-check |
 
-Current `python check_project.py` result: **7 of 8 parts pass**, rules check OK (no banned built-ins).
+Current `python check_project.py` result: **8 of 8 parts pass**, rules check OK (no banned built-ins).
 
 ## Student A: data and text (Parts 1, 2, 3, 7)
 
