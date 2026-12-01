@@ -162,14 +162,14 @@ Graph format: `node -> [(neighbor, weight), ...]`, undirected.
 
 ## Part 8: Route Optimization
 
-### `tour_brute_force(start, stops, dist)
+### `tour_brute_force(start, stops, dist)`
 
 - tries every possible ordering of the stops using `itertools.permutations`.
 - Calculates total route cost for each possible tour
 - Returns the most optimal route and its cost
 - Time : `O(n!)`
 
-### `tour_heurisitc(start, stops, dist)
+### `tour_heurisitc(start, stops, dist)`
 
 - Uses a nearest-neighbor startegy to build a route quickly
 - Selects the closest unvisited stop at each step
