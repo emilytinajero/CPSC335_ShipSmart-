@@ -302,7 +302,46 @@ def dp_select(items, capacity):
     Return (chosen_ids, total_value, total_weight). chosen_ids in the same order
     as the items list. Target: O(n * capacity) time.
     """
-    raise NotImplementedError("Part 5: dp_select")
+    n = len(items)
+
+    if n == 0 or capacity <= 0:  # base case: nothing to take or no room
+        return ([], 0, 0)
+
+    # best[i][c] = best value using the first i items with capacity c
+    # row 0 (no items) is all zeros
+    best = [[0] * (capacity + 1) for _ in range(n + 1)]
+
+    # fill the table one item (row) at a time
+    for i in range(1, n + 1):
+        w = items[i - 1]["weight"]
+        v = items[i - 1]["value"]
+        prev_row = best[i - 1]
+        row = best[i]
+        for c in range(capacity + 1):
+            row[c] = prev_row[c]  # option 1: skip item i
+            if w <= c and prev_row[c - w] + v > row[c]:
+                row[c] = prev_row[c - w] + v  # option 2: take item i
+
+    # walk back from best[n][capacity]: if the value changed between row i-1
+    # and row i, item i must have been taken
+    chosen = []
+    c = capacity
+    for i in range(n, 0, -1):
+        if best[i][c] != best[i - 1][c]:
+            chosen.append(items[i - 1])
+            c -= items[i - 1]["weight"]
+
+    chosen.reverse()  # walked back from the end, so flip to match the items order
+
+    chosen_ids = []
+    total_value = 0
+    total_weight = 0
+    for it in chosen:
+        chosen_ids.append(it["id"])
+        total_value += it["value"]
+        total_weight += it["weight"]
+
+    return (chosen_ids, total_value, total_weight)
 
 
 # =====================================================================
