@@ -558,17 +558,20 @@ def tour_brute_force(start, stops, dist):
     (do not repeat start at the end). If stops is empty return ([start], 0).
     Target: O(n!) - only for about 9 stops or fewer.
     """
+    # base case
     if len(stops) == 0:
         return ([start], 0)
 
     best_order = None
-    best_cost = float("inf")
+    best_cost = float("inf") # tracks the cheapest order found
 
+    # trys every possible order of the stops
     for p in permutations(stops):
 
-        order = [start] + list(p)
-        cost = tour_cost(order, dist)
+        order = [start] + list(p) # builds complete tour beginning at start
+        cost = tour_cost(order, dist) # calculates total cost
 
+        # updates best order if lower cost is found
         if cost < best_cost:
             best_cost = cost
             best_order = order

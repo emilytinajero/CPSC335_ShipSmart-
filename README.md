@@ -2,7 +2,7 @@
 
 Algorithm-powered same-day delivery planner for a local fulfillment center.
 
-ShipSmart helps a warehouse plan deliveries by using algoirthms and data strcuturs to search records, prioritize shipments, optimize loading decisions, generate delivery routes, scan delivery notes for important details, and analyze road networks for the most optimal routes. 
+ShipSmart helps a warehouse plan deliveries by using algorithms and data structures to search records, prioritize shipments, optimize loading decisions, generate delivery routes, scan delivery notes for important details, and analyze road networks for the most optimal routes. 
 
 CPSC 335 Algorithm Engineering - Final Project (pairs). All data is simulated for learning.
 
@@ -15,25 +15,19 @@ python main.py --demo         # every part, printed in the terminal
 ```
 ## Project Overview
 
-This project demonstrates our learned skills of the application of algorithms covered over the course of our semester in CPSC 335.
+This project demonstrates the practical application of algorithms covered throughout the semester in CPSC 335.
 
 These algorithms include, but are not limited, to:
 
 * Hash Tables
 * Binary Search
-* Prirority Queues
+* Priority Queues
 * Merge Sort
 * Greedy Algorithms
 * Dynamic Programming
 * Graph Algorithms
 * The Traveling Salesperson Problem (TSP)
 * Knuth-Morris-Pratt (KMP) String Matching
-
-## Features
-
-### Part 1 - Record Lookup
- - Fast shipment lookup using hash-table indexing
- - Duplicate record detection
 
 ## Progress
 
@@ -49,6 +43,55 @@ These algorithms include, but are not limited, to:
 | 8 | tour_brute_force, tour_heuristic | Together | tour_brute_force done; tour_heuristic still to do |
 
 Current `python check_project.py` result: **7 of 8 parts pass**, rules check OK (no banned built-ins).
+
+## Student A: data and text (Parts 1, 2, 3, 7)
+
+All code is in `core.py`. Parts 1-3 provide the core data structures used throughout the project, while Part 7 powers the note and message scanning features.
+
+### Part 1: `build_index(records, key)`, fast shipment lookup
+
+- Builds a hash-table index that maps each key value to the first record seen with that value
+- Tracks duplicate keys separaetly and returns them in the order found
+- Uses Python dictionaries for average O(1) lookups
+- Time: O(n)
+
+### Part 2: `merge_sort(items, key)` and `lower_bound(sorted_items, target)`
+
+- `merge_sort` recursivley splits the list `items` into smaller halves, sorts them, and merges them back together
+- The implementation is stable: records with equal keys keep their original order
+- `lower_bound` performs binary search and returns the first index whos key value is greater than or equal to `target`.
+- Time:
+    - `merge_sort` : O(n log n)
+    - `lower_bound` : O(log n)
+
+### Part 3: `MinHeap` priority queue
+
+- Implements a custom binary min-heap without using Python's `heapq` module
+- Stores entries as `(priority, insertion_counter, item)`.
+- The insertion coutner preserves FIFO behavior when priorities are tied
+- `push` uses a bubble-up operation
+- `pop` uses a bubble-down operation
+- `peek` returns the minimum element without removing it
+- Time:
+    - `push` : O(log n)
+    - `pop` : O(log n)
+    - `peek` : O(1)
+
+### Part 7: `kmp_search(text, pattern)`, note and message scanning
+
+- Uses the Knuth-Morris-Pratt (KMP) string matching algorithm to efficiently search delivery notes and warehouse messages
+- Builds a failure table (`failure_table`) that stores the longest prefix-suffix information for each position in the pattern
+- Scanes the text without moving backwards and supports overlapping matches
+- Time : O(n + m)
+
+### How Parts 1-3 and 7 were tested
+
+- `python check_project.py` : Parts 1, 2, 3, and 7 pass.
+- Additional testing included (not in repo):
+    - Empty lists and single-element lists
+    - Stable sorting behavior examples
+    - KMP overlapping matches
+- The corresponding Streamlit tabs run successfully without errors.
 
 ## Student B: decisions and routes (Parts 4, 5, 6)
 
